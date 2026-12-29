@@ -38,10 +38,35 @@ This patcher locates the exact uBlock Origin registration block inside Helium's 
 
 | Method | Recommended for | Steps |
 | :--- | :--- | :--- |
-| **Double-click launcher** | Most users | Download the repo, extract it, and run **`Helium-Remove-uBlock.bat`** |
+| **One-liner (`irm \| iex`)** | Fastest way (no download needed) | Paste the command below into PowerShell |
+| **Double-click launcher** | Offline / reusable local copy | Download ZIP, extract, and run **`Helium-Remove-uBlock.bat`** |
 | **PowerShell CLI** | Power users / automation | Run **`.\Helium-Remove-uBlock.ps1`** in PowerShell |
 
-### Quick start
+### One-liner (recommended)
+
+Open PowerShell and run:
+
+```powershell
+irm https://raw.githubusercontent.com/lucasvhol/helium-browser-ublock-remover/main/Helium-Remove-uBlock.ps1 | iex
+```
+
+You can also pass switches directly with the one-liner:
+
+```powershell
+# Check status without modifying anything
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/lucasvhol/helium-browser-ublock-remover/main/Helium-Remove-uBlock.ps1))) -Status
+
+# Dry run
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/lucasvhol/helium-browser-ublock-remover/main/Helium-Remove-uBlock.ps1))) -DryRun
+
+# Auto-close Helium and patch
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/lucasvhol/helium-browser-ublock-remover/main/Helium-Remove-uBlock.ps1))) -Kill
+
+# Restore original chrome.dll from backup
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/lucasvhol/helium-browser-ublock-remover/main/Helium-Remove-uBlock.ps1))) -Restore
+```
+
+### Offline / local download
 
 1. Download this repository (Code → Download ZIP) and extract it to a folder.
 2. Double-click **`Helium-Remove-uBlock.bat`**.
@@ -49,7 +74,7 @@ This patcher locates the exact uBlock Origin registration block inside Helium's 
 4. Reopen Helium — the pre-installed uBlock Origin component will no longer be loaded.
 
 > [!IMPORTANT]
-> Helium updates overwrite `chrome.dll`, so the built-in uBlock Origin will return after updating. Just run `Helium-Remove-uBlock.bat` again to re-apply the patch.
+> Helium updates overwrite `chrome.dll`, so the built-in uBlock Origin will return after updating. Just re-run the one-liner (or `Helium-Remove-uBlock.bat`) to apply the patch again.
 
 ## Usage
 
@@ -111,7 +136,13 @@ No. Helium's pre-installed uBlock Origin runs on Manifest V2 (`webRequestBlockin
 <details>
 <summary><strong>How do I undo the patch?</strong></summary>
 
-Run `.\Helium-Remove-uBlock.ps1 -Restore` (or `Helium-Remove-uBlock.bat -Restore`). This restores the original `chrome.dll` from the `chrome.dll.bak` backup saved in the same version folder.
+Run `.\Helium-Remove-uBlock.ps1 -Restore`, `Helium-Remove-uBlock.bat -Restore`, or:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/lucasvhol/helium-browser-ublock-remover/main/Helium-Remove-uBlock.ps1))) -Restore
+```
+
+This restores the original `chrome.dll` from the `chrome.dll.bak` backup saved in the same version folder.
 </details>
 
 <details>

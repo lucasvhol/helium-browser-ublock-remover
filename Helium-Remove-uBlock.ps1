@@ -349,7 +349,18 @@ public static class HeliumUBlockPatcher
 }
 '@
 
-Add-Type -TypeDefinition $csharp -Language CSharp
+if (-not ('HeliumUBlockPatcher' -as [type])) {
+    Add-Type -TypeDefinition $csharp -Language CSharp
+}
+
+$RepoRawUrl = 'https://raw.githubusercontent.com/lucasvhol/helium-browser-ublock-remover/main/Helium-Remove-uBlock.ps1'
+
+function Get-UndoCommand {
+    if ($PSCommandPath) {
+        return "powershell -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Restore"
+    }
+    return "& ([scriptblock]::Create((irm $RepoRawUrl))) -Restore"
+}
 
 function Get-LatestHeliumDir {
     $base = Join-Path $env:LOCALAPPDATA 'imput\Helium\Application'
@@ -441,7 +452,7 @@ if ($Restore) {
     Copy-Item -LiteralPath $bakPath -Destination $tmp -Force
     [System.IO.File]::Replace($tmp, $dllPath, $null)
     Write-Host 'Status:           RESTORED original chrome.dll from backup.' -ForegroundColor Green
-    exit 0
+    return
 }
 
 $data = [System.IO.File]::ReadAllBytes($dllPath)
@@ -454,7 +465,7 @@ if ($info.State -eq 'patched') {
     if (Test-Path -LiteralPath $bakPath -PathType Leaf) {
         Write-Host "Backup available: $bakPath"
     }
-    exit 0
+    return
 }
 
 Write-Host 'Status:           UNPATCHED (pre-installed uBlock Origin is active in chrome.dll).' -ForegroundColor Yellow
@@ -463,7 +474,7 @@ Write-Host ("Patch bytes:      {0}" -f (Format-HexBytes $info.PatchBytes))
 
 if ($Status -or $DryRun) {
     Write-Host 'No files modified.'
-    exit 0
+    return
 }
 
 Confirm-HeliumClosed
@@ -496,4 +507,4 @@ try {
 }
 
 Write-Host "Result:           SUCCESS — patched Helium $version!" -ForegroundColor Green
-Write-Host "Note:             To undo anytime, run: powershell -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Restore"
+Write-Host ("Note:             To undo anytime, run: {0}" -f (Get-UndoCommand))
