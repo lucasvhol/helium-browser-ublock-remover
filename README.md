@@ -21,10 +21,10 @@ A lightweight, zero-dependency PowerShell patcher that skips Helium's built-in u
 
 Because of how this built-in integration is implemented, it can occasionally cause friction with ads on certain websites or get in the way if you prefer to run a different ad blocker (or even your own separate installation of uBlock Origin). This patcher was created as an option for anyone who wants a clean slate without rebuilding Chromium from source.
 
-This patcher locates the exact uBlock Origin registration block inside Helium's `chrome.dll` and skips it with a safe 11-byte patch — leaving the rest of the browser (`extstore_fixups`, `Chromium PDF Viewer`, and all other features) untouched.
+This patcher locates the exact uBlock Origin registration block inside Helium's `chrome.dll` and skips it with a safe 11-byte patch leaving the rest of the browser (`extstore_fixups`, `Chromium PDF Viewer`, and all other features) untouched.
 
 > [!NOTE]
-> This is **completely optional** and is not meant as any disrespect toward the Helium developers or their initiative to ship built-in ad blocking — for most users, the default setup works great out of the box. You also do **not** need Python, Node.js, or any third-party tools; everything runs using built-in Windows PowerShell 5.1 (or PowerShell 7+).
+> This is **completely optional** and is not meant as any disrespect toward the Helium developers or their initiative to ship built-in ad blocking for most users, the default setup works great out of the box. You also do **not** need Python, Node.js, or any third-party tools; everything runs using built-in Windows PowerShell 5.1 (or PowerShell 7+).
 
 ## Features
 
@@ -73,7 +73,7 @@ You can also pass switches directly with the one-liner:
 1. Download this repository (Code → Download ZIP) and extract it to a folder.
 2. Double-click **`Helium-Remove-uBlock.bat`**.
 3. If Helium is running, confirm when prompted to close it.
-4. Reopen Helium — the pre-installed uBlock Origin component will no longer be loaded.
+4. Reopen Helium the pre-installed uBlock Origin component will no longer be loaded.
 
 > [!IMPORTANT]
 > Helium updates overwrite `chrome.dll`, so the built-in uBlock Origin will return after updating. Just re-run the one-liner (or `Helium-Remove-uBlock.bat`) to apply the patch again.
