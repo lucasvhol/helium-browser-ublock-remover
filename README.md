@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/icon.svg" alt="Helium Browser uBlock Remover" width="112" height="112">
+
 # Helium Browser uBlock Remover
 
 **Remove the pre-installed uBlock Origin from Helium Browser on Windows.**

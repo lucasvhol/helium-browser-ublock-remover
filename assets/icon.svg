@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Helium Browser uBlock Remover icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2e2a66"/>
+      <stop offset="55%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#6c5ce7"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#e0e7ff" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded squircle container -->
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)"/>
+  <rect x="6.75" y="6.75" width="114.5" height="114.5" rx="27.25" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+
+  <!-- Minimal shield (representing the built-in blocker) -->
+  <path d="M64 25
+           L92 36
+           V61
+           C92 79 80 94 64 102
+           C48 94 36 79 36 61
+           V36 Z"
+        fill="url(#shield)"/>
+
+  <!-- Subtle inner shield cutout for depth -->
+  <path d="M64 34
+           L84 42
+           V60
+           C84 74 75 86 64 93
+           C53 86 44 74 44 60
+           V42 Z"
+        fill="#4338ca" fill-opacity="0.18"/>
+
+  <!-- Remove badge (bottom-right) -->
+  <circle cx="88" cy="86" r="20" fill="#ef4444" stroke="#312e81" stroke-width="4"/>
+  <rect x="78" y="83" width="20" height="6" rx="3" fill="#ffffff"/>
+</svg>
