@@ -19,10 +19,12 @@ A lightweight, zero-dependency PowerShell patcher that skips Helium's built-in u
 
 [Helium](https://github.com/imputnet/helium) bundles a custom fork of uBlock Origin (Manifest V2) directly into `chrome.dll` as a built-in component extension. You can disable it in `helium://extensions`, but you cannot uninstall or remove it through the UI.
 
+Because of how this built-in integration is implemented, it can occasionally cause friction with ads on certain websites or get in the way if you prefer to run a different ad blocker (or even your own separate installation of uBlock Origin). This patcher was created as an option for anyone who wants a clean slate without rebuilding Chromium from source.
+
 This patcher locates the exact uBlock Origin registration block inside Helium's `chrome.dll` and skips it with a safe 11-byte patch — leaving the rest of the browser (`extstore_fixups`, `Chromium PDF Viewer`, and all other features) untouched.
 
 > [!NOTE]
-> You do **not** need Python, Node.js, or any third-party tools. Everything runs using built-in Windows PowerShell 5.1 (or PowerShell 7+).
+> This is **completely optional** and is not meant as any disrespect toward the Helium developers or their initiative to ship built-in ad blocking — for most users, the default setup works great out of the box. You also do **not** need Python, Node.js, or any third-party tools; everything runs using built-in Windows PowerShell 5.1 (or PowerShell 7+).
 
 ## Features
 
